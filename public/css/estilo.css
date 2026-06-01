@@ -1,0 +1,426 @@
+/* =====================================================
+   Gimnasio Boxeo Omar Catari — Tema deportivo formal
+   Paleta: carbón, hueso, rojo boxeo, dorado
+   ===================================================== */
+
+:root {
+    --color-carbon:   #0d0d0d;
+    --color-carbon-2: #1a1a1a;
+    --color-hueso:    #f5f3ee;
+    --color-rojo:     #c8102e;
+    --color-rojo-2:   #a00b22;
+    --color-dorado:   #c9a84c;
+    --color-gris:     #2b2b2b;
+    --color-gris-2:   #3a3a3a;
+    --color-texto:    #e8e6e0;
+    --color-muted:    #9a978f;
+    --sombra:         0 4px 20px rgba(0,0,0,.35);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--color-hueso);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #1f1f1f;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, .titulo-bebas {
+    font-family: 'Bebas Neue', 'Inter', sans-serif;
+    letter-spacing: .03em;
+}
+
+/* ========== LAYOUT ========== */
+.layout-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ========== SIDEBAR ========== */
+.sidebar {
+    width: 250px;
+    background: linear-gradient(180deg, var(--color-carbon) 0%, var(--color-carbon-2) 100%);
+    color: var(--color-texto);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    box-shadow: var(--sombra);
+    border-right: 3px solid var(--color-rojo);
+}
+
+.sidebar-brand {
+    padding: 22px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #2a2a2a;
+    background: rgba(0,0,0,.3);
+}
+.sidebar-brand i {
+    font-size: 1.8rem;
+    color: var(--color-rojo);
+}
+.brand-titulo {
+    display: block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.25rem;
+    letter-spacing: .08em;
+    color: var(--color-hueso);
+    line-height: 1;
+}
+.brand-sub {
+    display: block;
+    font-size: .7rem;
+    color: var(--color-dorado);
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 14px 10px;
+    overflow-y: auto;
+}
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 11px 14px;
+    border-radius: 6px;
+    color: var(--color-texto);
+    text-decoration: none;
+    font-size: .92rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+    transition: all .18s ease;
+    border-left: 3px solid transparent;
+}
+.sidebar-nav a i { width: 20px; text-align: center; color: var(--color-muted); }
+.sidebar-nav a:hover {
+    background: rgba(200, 16, 46, .12);
+    color: #fff;
+}
+.sidebar-nav a:hover i { color: var(--color-rojo); }
+.sidebar-nav a.activo {
+    background: linear-gradient(90deg, rgba(200,16,46,.25), transparent);
+    border-left-color: var(--color-rojo);
+    color: #fff;
+}
+.sidebar-nav a.activo i { color: var(--color-dorado); }
+
+.sidebar-footer {
+    padding: 14px 20px;
+    border-top: 1px solid #2a2a2a;
+    color: var(--color-muted);
+    font-size: .72rem;
+    text-align: center;
+}
+
+/* ========== TOP BAR ========== */
+.contenido-principal {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    background: #fff;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e6e3dd;
+    box-shadow: 0 1px 6px rgba(0,0,0,.04);
+}
+.titulo-pagina {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    margin: 0;
+    color: var(--color-carbon);
+    letter-spacing: .05em;
+}
+.btn-toggle {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: var(--color-carbon);
+    margin-right: 12px;
+}
+.usuario-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: .9rem;
+}
+.usuario-info i { font-size: 1.4rem; color: var(--color-carbon); }
+.badge-rol {
+    background: var(--color-dorado);
+    color: var(--color-carbon);
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+}
+.btn-logout {
+    background: var(--color-rojo);
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background .15s;
+}
+.btn-logout:hover { background: var(--color-rojo-2); color: #fff; }
+
+/* ========== CONTENIDO ========== */
+.contenido {
+    padding: 24px;
+    flex: 1;
+}
+
+/* ========== TARJETAS KPI ========== */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+.kpi-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    border-left: 5px solid var(--color-rojo);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform .18s, box-shadow .18s;
+}
+.kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+.kpi-card .kpi-label {
+    font-size: .78rem;
+    color: var(--color-muted);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-weight: 600;
+}
+.kpi-card .kpi-valor {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.6rem;
+    color: var(--color-carbon);
+    line-height: 1;
+    margin-top: 6px;
+}
+.kpi-card .kpi-icono {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--color-carbon), var(--color-gris));
+    color: var(--color-dorado);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+}
+.kpi-card.dorado { border-left-color: var(--color-dorado); }
+.kpi-card.carbon { border-left-color: var(--color-carbon); }
+.kpi-card.gris   { border-left-color: var(--color-gris-2); }
+
+/* ========== TARJETA / PANEL ========== */
+.panel {
+    background: #fff;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    margin-bottom: 20px;
+}
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--color-hueso);
+}
+.panel-titulo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--color-carbon);
+    margin: 0;
+    letter-spacing: .05em;
+}
+
+/* ========== BOTONES ========== */
+.btn-primary, .btn-deportivo {
+    background: var(--color-rojo) !important;
+    border-color: var(--color-rojo) !important;
+    color: #fff !important;
+    font-weight: 600;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    font-size: .82rem;
+    padding: 9px 18px;
+    border-radius: 6px;
+}
+.btn-primary:hover, .btn-deportivo:hover {
+    background: var(--color-rojo-2) !important;
+    border-color: var(--color-rojo-2) !important;
+}
+.btn-oscuro {
+    background: var(--color-carbon);
+    color: #fff;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    font-size: .82rem;
+    font-weight: 600;
+}
+.btn-oscuro:hover { background: var(--color-gris); color: #fff; }
+
+/* ========== TABLAS DATATABLES ========== */
+table.dataTable thead {
+    background: var(--color-carbon);
+}
+table.dataTable thead th {
+    color: var(--color-hueso) !important;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: .95rem;
+    letter-spacing: .08em;
+    padding: 12px 10px !important;
+    border-bottom: 2px solid var(--color-rojo) !important;
+}
+table.dataTable tbody tr { transition: background .12s; }
+table.dataTable tbody tr:hover { background: #fff8eb !important; }
+table.dataTable tbody td { padding: 10px !important; font-size: .9rem; }
+
+.dt-buttons .btn {
+    background: var(--color-carbon) !important;
+    color: var(--color-hueso) !important;
+    border: none !important;
+    margin-right: 4px;
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+.dt-buttons .btn:hover { background: var(--color-rojo) !important; }
+
+/* ========== BADGES ========== */
+.badge-estado {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+.badge-activo    { background: #1d7a3a; color: #fff; }
+.badge-inactivo  { background: #6b6b6b; color: #fff; }
+.badge-pendiente { background: var(--color-dorado); color: var(--color-carbon); }
+.badge-victoria  { background: #1d7a3a; color: #fff; }
+.badge-derrota   { background: var(--color-rojo); color: #fff; }
+.badge-empate    { background: #6b6b6b; color: #fff; }
+
+/* ========== FORMULARIOS ========== */
+.form-label {
+    font-weight: 600;
+    color: var(--color-carbon);
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+.form-control, .form-select {
+    border-radius: 6px;
+    border: 1px solid #d6d3cc;
+    padding: 9px 12px;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--color-rojo);
+    box-shadow: 0 0 0 .2rem rgba(200, 16, 46, .15);
+}
+
+/* ========== ACCIONES TABLA ========== */
+.acciones a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    margin-right: 3px;
+    text-decoration: none;
+    color: #fff;
+    font-size: .85rem;
+}
+.acciones .ver     { background: var(--color-carbon); }
+.acciones .editar  { background: var(--color-dorado); color: var(--color-carbon); }
+.acciones .borrar  { background: var(--color-rojo); }
+.acciones a:hover  { opacity: .85; }
+
+/* ========== LOGIN ========== */
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--color-carbon) 0%, #2a0a10 100%);
+    padding: 20px;
+}
+.login-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 38px 36px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    border-top: 5px solid var(--color-rojo);
+}
+.login-logo {
+    text-align: center;
+    margin-bottom: 22px;
+}
+.login-logo i {
+    font-size: 3.4rem;
+    color: var(--color-rojo);
+    margin-bottom: 8px;
+}
+.login-logo h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    margin: 0;
+    letter-spacing: .08em;
+    color: var(--color-carbon);
+}
+.login-logo p {
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    color: var(--color-dorado);
+    margin: 0;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        left: -260px;
+        transition: left .25s;
+        z-index: 1000;
+    }
+    .sidebar.abierto { left: 0; }
+    .titulo-pagina { font-size: 1.2rem; }
+}
